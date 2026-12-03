@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+
 interface DashboardStats {
   totalPayments: number;
   successfulPayments: number;
@@ -55,8 +57,8 @@ function App() {
   const loadDashboard = async () => {
     try {
       const [statsResponse, paymentsResponse] = await Promise.all([
-        axios.get("http://localhost:5000/api/dashboard/stats"),
-        axios.get("http://localhost:5000/api/payments")
+       axios.get(`${API_URL}/api/dashboard/stats`),
+axios.get(`${API_URL}/api/payments`)
       ]);
 
       setStats(statsResponse.data);
@@ -93,7 +95,7 @@ function App() {
   ): Promise<Prediction | null> => {
     try {
       const response = await axios.post(
-        `http://localhost:5000/api/recovery/predict/${paymentId}`
+        `${API_URL}/api/recovery/predict/${paymentId}`
       );
 
       return response.data.prediction;
@@ -106,8 +108,7 @@ function App() {
   const loadAuditTrail = async (paymentId: string) => {
     try {
       const response = await axios.get(
-        `http://localhost:5000/api/recovery/audit/${paymentId}`
-      );
+`${API_URL}/api/recovery/audit/${paymentId}`      );
 
       setAuditLogs(response.data);
     } catch (error) {
@@ -137,8 +138,7 @@ function App() {
       }
 
       const response = await axios.post(
-        `http://localhost:5000/api/recovery-action/execute/${paymentId}`
-      );
+`${API_URL}/api/recovery-action/execute/${paymentId}`      );
 
       if (response.data.recovered) {
         setMessage(

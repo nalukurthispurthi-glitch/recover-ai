@@ -2,6 +2,8 @@ import { Router } from "express";
 import { Payment } from "../models/Payment.js";
 
 const router = Router();
+const getAIServiceURL = () =>
+  process.env.AI_SERVICE_URL || "http://localhost:8000";
 
 router.get("/", async (_req, res) => {
   try {
@@ -39,8 +41,9 @@ router.post("/demo-recovery", async (_req, res) => {
     });
 
     // Run the real AI model
-    const aiResponse = await fetch("http://localhost:8000/predict", {
-      method: "POST",
+const aiResponse = await fetch(
+  `${getAIServiceURL()}/predict`,
+  {      method: "POST",
       headers: {
         "Content-Type": "application/json"
       },

@@ -6,7 +6,7 @@ import { AuditLog } from "../models/AuditLog.js";
 
 const router = Router();
 
-const AI_SERVICE_URL =
+const getAIServiceURL = () =>
   process.env.AI_SERVICE_URL || "http://localhost:8000";
 
 router.post("/predict/:paymentId", async (req, res) => {
@@ -29,14 +29,13 @@ router.post("/predict/:paymentId", async (req, res) => {
       });
     }
 
-    const aiResponse = await axios.post(
-      `${AI_SERVICE_URL}/predict`,
-      {
-        amount: payment.amount,
-        method: payment.method,
-        failure_reason: payment.failureReason,
-        retry_count: payment.retryCount
-      }
+   const aiResponse = await axios.post(
+`${getAIServiceURL()}/predict`,  {
+    amount: payment.amount,
+    method: payment.method,
+    failure_reason: payment.failureReason,
+    retry_count: payment.retryCount
+}
     );
 
     const prediction = aiResponse.data;
@@ -147,8 +146,7 @@ router.get("/opportunities", async (_req, res) => {
     for (const payment of failedPayments) {
       try {
         const aiResponse = await axios.post(
-          `${AI_SERVICE_URL}/predict`,
-          {
+`${getAIServiceURL()}/predict`,          {
             amount: payment.amount,
             method: payment.method,
             failure_reason: payment.failureReason,
